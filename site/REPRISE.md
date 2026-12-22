@@ -14,8 +14,8 @@
 
 ## Reste à faire
 
-1. [ ] Mentions légales (`public/mentions-legales.html` et `public/en/legal.html`), avant toute annonce, sans
-       inventer : rue et numéro du siège de LinuxEdu, nom du président (avec son accord).
+1. [x] Mentions légales complétées (siège, président, avec son accord) ; à mettre en ligne : `git push`, puis mise à
+       jour sur le VPS (`README.md`).
 2. [ ] Supprimer les entrées DNS `git.miraceti.net` et `banishing.miraceti.net` (nginx et certificats : déjà retirés).
 3. [ ] MQTT : rien n’écoutait sur le port 8883 le 22 décembre ; vérifier si c’est voulu.
 4. [ ] Plus tard : démo de l’application (GRBL simulé, vidéo plaque), en accès restreint.
