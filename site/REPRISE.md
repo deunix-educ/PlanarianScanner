@@ -14,14 +14,15 @@
 
 ## Reste à faire
 
-1. [x] Mentions légales complétées (siège, président, avec son accord) ; à mettre en ligne : `git push`, puis mise à
-       jour sur le VPS (`README.md`).
+1. [x] Mentions légales complétées (siège, président, avec son accord) et en ligne le 22 décembre 2026.
 2. [ ] Supprimer les entrées DNS `git.miraceti.net` et `banishing.miraceti.net` (nginx et certificats : déjà retirés).
 3. [ ] MQTT : rien n’écoutait sur le port 8883 le 22 décembre ; vérifier si c’est voulu.
 4. [ ] Plus tard : démo de l’application (GRBL simulé, vidéo plaque), en accès restreint.
 
 ## À respecter
 
+- Sur le VPS, `public/` est servi en direct depuis `~/planarian/site` : toute modification y est visible
+  immédiatement, sans commit ni redémarrage. Faire valider les textes avant de les modifier.
 - `sudo` et `git push` demandent un mot de passe ou un jeton : à lancer soi-même dans un terminal.
 - Ne pas toucher aux autres sites du VPS ; toujours `sudo nginx -t` avant `reload`, jamais de `restart`.
 - Garder `listen 127.0.0.1:8088` dans `nginx.conf` et le réseau de l’hôte : le pare-feu (`/etc/firewall/`) bloque
