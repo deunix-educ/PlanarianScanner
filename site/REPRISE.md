@@ -31,10 +31,10 @@ Puis suivre « Mise en ligne » dans `site/README.md`, étape 1 comprise, dans l
 
 ## Reste à faire
 
-1. [ ] Vérifications préalables (port 8088, nom déjà configuré).
-2. [ ] Conteneur démarré, réponse 200 en local.
-3. [ ] Bloc HTTP actif, certificat obtenu.
-4. [ ] Bloc HTTPS actif, `certbot renew --dry-run` réussi.
+1. [x] Vérifications préalables (port 8088, nom déjà configuré).
+2. [x] Conteneur démarré, réponse 200 en local.
+3. [x] Bloc HTTP actif, certificat obtenu.
+4. [x] Bloc HTTPS actif, `certbot renew --dry-run` réussi.
 5. [ ] Contrôle dans un navigateur, ordinateur et téléphone : vidéos, tracés, les quatre onglets de l’application.
 6. [ ] Mentions légales (`public/mentions-legales.html`) : à préciser avant toute annonce, sans inventer :
        rue et numéro du siège de LinuxEdu, nom du président (avec son accord), durée de conservation des
@@ -45,7 +45,8 @@ Puis suivre « Mise en ligne » dans `site/README.md`, étape 1 comprise, dans l
 ## À respecter
 
 - Ne pas toucher aux autres sites du VPS ; toujours `sudo nginx -t` avant `reload`, jamais de `restart`.
-- Garder `127.0.0.1:` devant le port publié : Docker contourne ufw.
+- Garder `listen 127.0.0.1:8088` dans `nginx.conf` : le conteneur est sur le réseau de l’hôte, car le pare-feu
+  (`/etc/firewall/`) bloque les connexions de l’hôte vers les réseaux Docker.
 - Sur le site, la responsable scientifique est désignée par « Dr C.V. » uniquement.
 - Aucune ressource externe ni cookie (la CSP les bloque).
 - Les mesures affichées sont une démonstration, non comparées à un comptage manuel : garder cette mention.
@@ -53,7 +54,7 @@ Puis suivre « Mise en ligne » dans `site/README.md`, étape 1 comprise, dans l
 ## Revenir en arrière
 
 ```bash
-sudo rm /etc/nginx/conf.d/planarian-http*.conf && sudo nginx -t && sudo systemctl reload nginx
+sudo rm /etc/nginx/sites-enabled/planarian-http*.conf && sudo nginx -t && sudo systemctl reload nginx
 cd ~/planarian/site && docker compose down
 ```
 

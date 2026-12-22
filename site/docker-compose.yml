@@ -1,11 +1,11 @@
 # Site vitrine statique. Écoute seulement en local : le HTTPS est assuré par le reverse proxy du VPS.
-# (Docker contourne ufw pour les ports publiés sur 0.0.0.0 : garder 127.0.0.1.)
+# Réseau de l'hôte : le pare-feu du VPS bloque les connexions de l'hôte vers les réseaux Docker.
+# L'adresse et le port d'écoute (127.0.0.1:8088) sont donc fixés dans nginx.conf.
 services:
   site:
     image: nginx:stable-alpine
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:8088:80"
+    network_mode: host
     volumes:
       - ./public:/usr/share/nginx/html:ro
       - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro

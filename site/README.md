@@ -36,7 +36,8 @@ Sur le VPS (nginx et certbot installés sur l’hôte, Docker pour le site).
 
    ```bash
    sudo mkdir -p /var/www/letsencrypt
-   sudo cp deploy/planarian-http.conf /etc/nginx/conf.d/
+   sudo cp deploy/planarian-http.conf /etc/nginx/sites-available/
+   sudo ln -s ../sites-available/planarian-http.conf /etc/nginx/sites-enabled/
    sudo nginx -t && sudo systemctl reload nginx
    sudo certbot certonly --webroot -w /var/www/letsencrypt -d planarian.linuxtarn.org \
        --deploy-hook "systemctl reload nginx"
@@ -45,7 +46,8 @@ Sur le VPS (nginx et certbot installés sur l’hôte, Docker pour le site).
 4. Activer le HTTPS :
 
    ```bash
-   sudo cp deploy/planarian-https.conf /etc/nginx/conf.d/
+   sudo cp deploy/planarian-https.conf /etc/nginx/sites-available/
+   sudo ln -s ../sites-available/planarian-https.conf /etc/nginx/sites-enabled/
    sudo nginx -t && sudo systemctl reload nginx
    curl -I https://planarian.linuxtarn.org
    sudo certbot renew --dry-run --cert-name planarian.linuxtarn.org
