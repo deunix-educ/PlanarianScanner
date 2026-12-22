@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlanarianScanner</title>
+<meta name="description" content="Open-source multi-well scanner: film, track and measure planarian behaviour on a Raspberry Pi, with CSV export using EthoVision XT naming.">
+<meta property="og:title" content="PlanarianScanner">
+<meta property="og:description" content="An open-source multi-well scanner that films, tracks and measures planarian behaviour.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://planarian.linuxtarn.org/en/">
+<meta property="og:image" content="https://planarian.linuxtarn.org/media/plaque.jpg">
+<link rel="canonical" href="https://planarian.linuxtarn.org/en/">
+<link rel="alternate" hreflang="fr" href="https://planarian.linuxtarn.org/">
+<link rel="alternate" hreflang="en" href="https://planarian.linuxtarn.org/en/">
+<link rel="icon" href="../media/logo.png">
+<link rel="preload" href="../fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/cnc_view.css">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top"><img src="../media/logo.png" alt="" width="26" height="36">PlanarianScanner</a>
+  <nav aria-label="Sections">
+    <a href="#setup">Setup</a><a href="#workflow">Workflow</a><a href="#measurements">Measurements</a><a href="#technology">Technology</a>
+    <a class="gh" href="https://github.com/deunix-educ/PlanarianScanner">Source code</a>
+    <a class="lang" href="../" lang="fr" hreflang="fr">Français</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero band">
+  <div class="intro">
+    <h1>Track planarians, well by well, without watching the plate</h1>
+    <p>PlanarianScanner is an open-source multi-well scanner. It moves a camera beneath the plates, records each well, tracks the worms and computes their behavioural measurements.</p>
+  </div>
+  <div class="bench">
+    <figure class="plate">
+      <div class="screen">
+        <video id="plate-video" src="../media/plaque.mp4" poster="../media/plaque.jpg" muted loop playsinline preload="auto" width="1280" height="856" aria-label="Six-well plate with moving planarians"></video>
+        <svg id="overlay" viewBox="0 0 1280 856" role="group" aria-label="Choose a well"></svg>
+      </div>
+      <figcaption>
+        <button id="play" type="button">Pause</button>
+        <span>Real recording of a whole plate, played 10 times faster. The tracks come from the application’s own tracking module. Select a well to read its measurements.</span>
+      </figcaption>
+    </figure>
+    <aside class="panel" aria-live="polite">
+      <h2>Well <span id="w-name">B2</span></h2>
+      <dl>
+        <div><dt>Median speed</dt><dd><b id="w-speed">–</b> mm/s</dd></div>
+        <div><dt>Positions within 1 mm of the wall</dt><dd><b id="w-wall">–</b> %</dd></div>
+        <div><dt>Positions recorded in <span id="w-min">20</span> min</dt><dd><b id="w-det">–</b></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section id="setup" class="band blue">
+  <div class="split">
+    <div>
+      <h2>The camera looks up from below</h2>
+      <p>The plates are lit from above and filmed through their base. Underneath, a CNC arm brings the camera to each well. No moving part passes over the animals, and the plates stay still.</p>
+      <ul class="facts">
+        <li><b>96 wells</b> across four 6 × 4 plates</li>
+        <li><b>Raspberry Pi 4</b> with an ArduCam camera</li>
+        <li><b>L2544 CNC arm</b> controlled through GRBL</li>
+      </ul>
+      <p class="note">6-well plates, like the one filmed above, are also supported.</p>
+    </div>
+    <figure>
+      <div id="cnc" class="cnc"></div>
+      <figcaption>The arm as the application displays it, simulated here. <button id="cnc-next" type="button">Next plate</button></figcaption>
+    </figure>
+  </div>
+  <figure class="real">
+    <h3>The real arm and what its camera sees</h3>
+    <video id="rig-video" src="../media/app-montage.mp4" poster="../media/app-montage.jpg" width="1270" height="546" controls muted loop playsinline preload="none" aria-label="Left, the arm moves beneath a plate; right, the application shows the camera image"></video>
+    <figcaption><span>Left, the arm moves beneath the plate holder. Right, the application shows the camera image at the same moment. Played 4 times faster.</span></figcaption>
+  </figure>
+</section>
+
+<section id="workflow" class="band">
+  <h2>From the plate to the data file</h2>
+  <ol class="steps">
+    <li><h3>Calibrate</h3><p>The application detects the edge of the well, corrects the arm position and computes the scale in pixels per millimetre.</p></li>
+    <li><h3>Scan</h3><p>The arm visits the selected wells along a serpentine path. Sessions start manually or at a scheduled time.</p></li>
+    <li><h3>Track</h3><p>Each moving worm is separated from the background, then linked to its previous position. Up to 10 individuals per well.</p></li>
+    <li><h3>Export</h3><p>Images, MP4 videos and CSV tables are sent to Linux or Windows analysis computers on the network.</p></li>
+  </ol>
+  <figure class="shot">
+    <div class="tabs" role="group" aria-label="Application page to show">
+      <button type="button" data-clip="calibrer" aria-pressed="true">Calibration</button>
+      <button type="button" data-clip="balayer" aria-pressed="false">Scanning</button>
+      <button type="button" data-clip="images" aria-pressed="false">Images</button>
+      <button type="button" data-clip="rejouer" aria-pressed="false">Replay</button>
+    </div>
+    <video id="app-video" src="../media/app-calibrer.mp4" poster="../media/app-calibrer.jpg" width="1120" height="700" controls muted loop playsinline preload="none" aria-describedby="app-text"></video>
+    <figcaption><span id="app-text" aria-live="polite">Automatic calibration: the application outlines the well, then moves the arm to centre it. Played 2 times faster.</span> <span>The application is shown here in French.</span></figcaption>
+  </figure>
+</section>
+
+<section id="measurements" class="band pale">
+  <h2>Six wells compared on the same plate</h2>
+  <p class="lead">Computed by the application’s modules over the 20-minute recording, at one frame per second.</p>
+  <div class="charts">
+    <figure><h3>Median speed, mm/s</h3><div id="c-speed" class="bars"></div></figure>
+    <figure><h3>Positions within 1 mm of the wall, %</h3><div id="c-wall" class="bars"></div></figure>
+  </div>
+  <p class="caveat"><b>For demonstration only.</b> These values have not been checked against manual scoring. A worm that is still, or hidden against the wall, can be missed, and two worms that cross paths can swap numbers.</p>
+  <div class="families">
+    <div><h3>Mobility</h3><p>Distance, speed, and time spent immobile, mobile and highly mobile.</p></div>
+    <div><h3>Thigmotaxis</h3><p>Distance to the wall and share of time spent near the edge.</p></div>
+    <div><h3>Phototaxis</h3><p>Distance to the light source, heading, escape and latency.</p></div>
+    <div><h3>Chemotaxis</h3><p>Approach to food, time in the food zone and latency.</p></div>
+    <div><h3>Interactions</h3><p>Nearest neighbour, avoidance, aggregation and contacts.</p></div>
+  </div>
+  <h3>EthoVision XT equivalents</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>EthoVision XT</th><th>PlanarianScanner summary file</th><th>Unit</th></tr></thead>
+    <tbody>
+      <tr><td>Distance moved (center-point)</td><td><code>movedCenter_pointTotal_mm</code></td><td>mm</td></tr>
+      <tr><td>Velocity (center-point), mean</td><td><code>velocity_mean_mm_s</code></td><td>mm/s</td></tr>
+      <tr><td>Movement, moving</td><td><code>movement_moving_duration_s</code></td><td>s</td></tr>
+      <tr><td>Movement, not moving</td><td><code>movement_not_moving_duration_s</code></td><td>s</td></tr>
+      <tr><td>Mobility state, highly mobile</td><td><code>mobility_highly_mobile_duration_s</code></td><td>s</td></tr>
+    </tbody>
+  </table></div>
+  <p class="files"><a class="btn" href="../data/demo-2x3_summary.csv" download>Six-well summary (CSV)</a> <a class="btn alt" href="../data/demo-2x3_B2_planaire-0-frame.csv" download>Frame-by-frame example (CSV)</a></p>
+</section>
+
+<section id="technology" class="band">
+  <h2>Try it without the hardware</h2>
+  <div class="split">
+    <div>
+      <p>The arm can be simulated and a video can stand in for the camera. An ordinary Debian computer is enough to explore the application or work on its code.</p>
+      <pre><code>git clone https://github.com/deunix-educ/PlanarianScanner.git
+cd PlanarianScanner
+make install-dev
+make dev</code></pre>
+      <p><code>make test-sim</code> then runs a three-well scan and checks the recorded images.</p>
+      <p class="files"><a class="btn" href="https://github.com/deunix-educ/PlanarianScanner">View the code on GitHub</a> <a class="btn alt" href="https://youtu.be/pkzClmBp_KM">Planarian simulator video</a></p>
+    </div>
+    <dl class="stack">
+      <div><dt>Interface</dt><dd>Django, Channels and WebSocket</dd></div>
+      <div><dt>Tasks and scheduling</dt><dd>Celery, Redis</dd></div>
+      <div><dt>Vision</dt><dd>OpenCV, SciPy, Picamera2</dd></div>
+      <div><dt>Images and measurements</dt><dd>ReductStore, a time-series database</dd></div>
+      <div><dt>Arm</dt><dd>GRBL over a serial port, with a simulator</dd></div>
+      <div><dt>License</dt><dd>GPL-3.0</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="band blue">
+  <div class="split">
+    <div>
+      <h2>Work with us</h2>
+      <p>Do you study another small organism, or want to contribute code or support the project? Write to us.</p>
+      <p><a class="btn sun" href="mailto:dd@linuxtarn.org">dd@linuxtarn.org</a></p>
+    </div>
+    <div>
+      <p><b>Biology Laboratory</b><br>Champollion University, 81000 Albi, France<br>Dr C.V.</p>
+      <p class="note">EthoVision XT is a trademark of Noldus Information Technology. PlanarianScanner is an independent project.</p>
+      <p class="note"><a href="legal.html">Legal notice</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../js/cnc_view.js"></script>
+<script src="../js/site.js"></script>
+</body>
+</html>

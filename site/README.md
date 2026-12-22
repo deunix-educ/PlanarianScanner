@@ -2,6 +2,8 @@
 
 Page statique (`public/`), sans dépendance externe ni cookie.
 
+- Français dans `public/`, anglais dans `public/en/` : reporter chaque changement de texte dans les deux pages.
+  Les textes affichés par le JavaScript (deux langues) sont dans `public/js/site.js`.
 - Aperçu local : `python3 -m http.server 8090 -d site/public` puis http://localhost:8090
 - Régénérer mesures, tracés et extrait vidéo : `.venv/bin/python site/tools/build_data.py [video.mp4]`
 - Régénérer les extraits de l’application : `site/tools/build_clips.sh DOSSIER_DES_CAPTURES`

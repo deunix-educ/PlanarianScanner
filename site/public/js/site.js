@@ -1,17 +1,21 @@
 {
+const ROOT = new URL("../", document.currentScript.src);   // racine du site : la page anglaise est dans en/
+const EN = document.documentElement.lang === "en";
+const T = EN ? { well: "Well", play: "Play", pause: "Pause", light: "lighting", arm: "CNC arm" }
+    : { well: "Puits", play: "Lecture", pause: "Pause", light: "éclairage", arm: "Bras CNC" };
 const $ = (id) => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const fr = (n, d = 0) => n.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const num = (n, d = 0) => n.toLocaleString(EN ? "en-GB" : "fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
 
 // ---------------------------------------------------------------- plaque filmée + tracés
 async function plate() {
-    const data = await (await fetch("data/plate.json")).json();
+    const data = await (await fetch(new URL("data/plate.json", ROOT))).json();
     const video = $("plate-video"), svg = $("overlay"), names = Object.keys(data.wells);
     const TAIL = 25, JUMP = 60;          // longueur du tracé (images) ; saut = changement de ver, on coupe
     const traces = svgEl("g", {}, svg), hits = {};
     for (const n of names) {
         const [cx, cy] = data.wells[n].center;
-        const c = hits[n] = svgEl("circle", { cx, cy, r: data.radius, class: "well-hit", tabindex: 0, role: "button", "aria-label": `Puits ${n}` }, svg);
+        const c = hits[n] = svgEl("circle", { cx, cy, r: data.radius, class: "well-hit", tabindex: 0, role: "button", "aria-label": `${T.well} ${n}` }, svg);
         svgEl("text", { x: cx, y: cy + 9, class: "well-tag" }, svg).textContent = n;
         c.addEventListener("click", () => select(n));
         c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(n); } });
@@ -20,15 +24,15 @@ async function plate() {
         const max = Math.max(...names.map(n => data.wells[n].stats[key]));
         $(id).innerHTML = names.map(n => {
             const v = data.wells[n].stats[key];
-            return `<div class="bar" data-w="${n}"><span>${n}</span><i style="width:${100 * v / max}%"></i><b>${fr(v, d)}</b></div>`;
+            return `<div class="bar" data-w="${n}"><span>${n}</span><i style="width:${100 * v / max}%"></i><b>${num(v, d)}</b></div>`;
         }).join("");
     };
     bars("c-speed", "speed", 2); bars("c-wall", "wall", 0);
 
     function select(n) {
         const s = data.wells[n].stats;
-        $("w-name").textContent = n; $("w-speed").textContent = fr(s.speed, 2);
-        $("w-wall").textContent = fr(s.wall); $("w-det").textContent = fr(s.detections); $("w-min").textContent = fr(s.minutes);
+        $("w-name").textContent = n; $("w-speed").textContent = num(s.speed, 2);
+        $("w-wall").textContent = num(s.wall); $("w-det").textContent = num(s.detections); $("w-min").textContent = num(s.minutes);
         for (const k of names) { hits[k].classList.toggle("on", k === n); hits[k].setAttribute("aria-pressed", k === n); }
         document.querySelectorAll(".bar").forEach(b => b.classList.toggle("on", b.dataset.w === n));
     }
@@ -55,7 +59,7 @@ async function plate() {
     const loop = video.requestVideoFrameCallback
         ? (now, m) => { if (m) draw(m.mediaTime); video.requestVideoFrameCallback(loop); }
         : () => { draw(video.currentTime); requestAnimationFrame(loop); };
-    const sync = () => { $("play").textContent = video.paused ? "Lecture" : "Pause"; };
+    const sync = () => { $("play").textContent = video.paused ? T.play : T.pause; };
     video.addEventListener("play", sync); video.addEventListener("pause", sync);
     $("play").addEventListener("click", () => video.paused ? video.play() : video.pause());
     select("B2");
@@ -65,7 +69,12 @@ async function plate() {
 plate().catch(() => { document.querySelector(".panel").hidden = true; });
 
 // ---------------------------------------------------------------- extraits de l'application
-const CLIPS = {
+const CLIPS = EN ? {
+    calibrer: "Automatic calibration: the application outlines the well, then moves the arm to centre it. Played 2 times faster.",
+    balayer: "Scanning a plate: the camera moves from one well to the next and records each one. Played 8 times faster.",
+    images: "Image manager: every view of a well, in an adjustable grid. Real speed.",
+    rejouer: "Replay: a well’s recording plays back like a video. Real speed.",
+} : {
     calibrer: "Calibration automatique : l’application entoure le puits, puis déplace le bras pour le centrer. Accéléré 2 fois.",
     balayer: "Balayage d’une plaque : la caméra passe d’un puits au suivant et enregistre chacun. Accéléré 8 fois.",
     images: "Gestionnaire d’images : toutes les vues d’un puits, avec une grille réglable. Vitesse réelle.",
@@ -76,7 +85,7 @@ tabs.forEach(b => b.addEventListener("click", () => {
     const n = b.dataset.clip;
     tabs.forEach(t => t.setAttribute("aria-pressed", t === b));
     $("app-text").textContent = CLIPS[n];
-    app.poster = `media/app-${n}.jpg`; app.src = `media/app-${n}.mp4`;
+    app.poster = new URL(`media/app-${n}.jpg`, ROOT); app.src = new URL(`media/app-${n}.mp4`, ROOT);
     if (!calm) app.play().catch(() => {});
 }));
 
@@ -87,6 +96,9 @@ const plates = [["HD", 25, 25], ["HG", 160, 25], ["BD", 25, 120], ["BG", 160, 12
         name: row + (c + 1), x: x0 + c * 19.3, y: y0 + r * 19.3, order: r * 6 + (r % 2 ? 5 - c : c) }))),
 }));
 const cnc = new CncView($("cnc"), { bed: { x: 350, y: 250 }, plates }, { zoom: false });
+// cnc_view.js est une copie de l'application : ses libellés sont traduits ici
+$("cnc").querySelector(".light-label").textContent = T.light;
+$("cnc").querySelector(".cnc-svg").setAttribute("aria-label", T.arm);
 let cur = 0, step = 0, seen = false;
 const go = (ms) => {
     const w = plates[cur].wells.find(q => q.order === step);

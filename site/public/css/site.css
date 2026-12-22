@@ -49,8 +49,8 @@ code{font:15px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}pre{
 .files{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;max-width:none}
 .stack{margin:0}.stack div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;padding:13px 0;border-top:1px solid var(--line)}
 @media(max-width:900px){.intro,.bench,.split{grid-template-columns:minmax(0,1fr)}.panel dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.steps{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){nav a:not(.gh){display:none}}
-@media(max-width:640px){nav a:not(.gh){display:none}.charts{grid-template-columns:minmax(0,1fr)}.panel dd b{font-size:30px}.steps{grid-template-columns:minmax(0,1fr)}table{font-size:14px}code{font-size:13px}.panel dt{font-size:13px}}
+@media(max-width:760px){nav a:not(.gh,.lang){display:none}}
+@media(max-width:640px){nav a:not(.gh,.lang){display:none}.charts{grid-template-columns:minmax(0,1fr)}.panel dd b{font-size:30px}.steps{grid-template-columns:minmax(0,1fr)}table{font-size:14px}code{font-size:13px}.panel dt{font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .legal h2{font-size:26px;margin-top:40px}.legal p,.blue .note a{overflow-wrap:break-word}.blue .note a{color:inherit}
