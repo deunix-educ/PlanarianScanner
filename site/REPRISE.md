@@ -35,10 +35,10 @@ Puis suivre « Mise en ligne » dans `site/README.md`, étape 1 comprise, dans l
 2. [x] Conteneur démarré, réponse 200 en local.
 3. [x] Bloc HTTP actif, certificat obtenu.
 4. [x] Bloc HTTPS actif, `certbot renew --dry-run` réussi.
-5. [ ] Contrôle dans un navigateur, ordinateur et téléphone : vidéos, tracés, les quatre onglets de l’application.
+5. [x] Contrôle dans un navigateur, ordinateur et téléphone : vidéos, tracés, les quatre onglets de l’application.
 6. [ ] Mentions légales (`public/mentions-legales.html`) : à préciser avant toute annonce, sans inventer :
-       rue et numéro du siège de LinuxEdu, nom du président (avec son accord), durée de conservation des
-       journaux (`/etc/logrotate.d/nginx`).
+       rue et numéro du siège de LinuxEdu, nom du président (avec son accord).
+       Conservation des journaux indiquée : environ 15 jours (`/etc/logrotate.d/nginx`, 14 rotations quotidiennes).
 7. [x] Textes français (`public/`) et anglais (`public/en/`) relus.
 8. [ ] Plus tard : démo de l’application (GRBL simulé, vidéo plaque), en accès restreint.
 
