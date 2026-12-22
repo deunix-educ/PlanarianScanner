@@ -37,8 +37,9 @@ Puis suivre « Mise en ligne » dans `site/README.md`, étape 1 comprise, dans l
 4. [ ] Bloc HTTPS actif, `certbot renew --dry-run` réussi.
 5. [ ] Contrôle dans un navigateur, ordinateur et téléphone : vidéos, tracés, les quatre onglets de l’application.
        Onglets Images et Rediffusion, et petites largeurs, pas encore contrôlés avec les nouvelles vidéos.
-6. [ ] Mentions légales, avant toute annonce : éditeur, contact, hébergeur (nom, adresse, téléphone). À demander,
-       ne pas inventer.
+6. [ ] Mentions légales (`public/mentions-legales.html`) : à préciser avant toute annonce, sans inventer :
+       rue et numéro du siège de LinuxEdu, nom du président (avec son accord), durée de conservation des
+       journaux (`/etc/logrotate.d/nginx`).
 7. [ ] Relecture du texte, puis version anglaise.
 8. [ ] Plus tard : démo de l’application (GRBL simulé, vidéo plaque), en accès restreint.
 

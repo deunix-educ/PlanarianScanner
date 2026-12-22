@@ -52,3 +52,5 @@ code{font:15px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}pre{
 @media(max-width:760px){nav a:not(.gh){display:none}}
 @media(max-width:640px){nav a:not(.gh){display:none}.charts{grid-template-columns:minmax(0,1fr)}.panel dd b{font-size:30px}.steps{grid-template-columns:minmax(0,1fr)}table{font-size:14px}code{font-size:13px}.panel dt{font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.legal h2{font-size:26px;margin-top:40px}.legal p,.blue .note a{overflow-wrap:break-word}.blue .note a{color:inherit}
