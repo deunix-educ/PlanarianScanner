@@ -1,0 +1,52 @@
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(../fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(../fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(../fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2")}
+/* couleurs du logo : bleu du fond, jaune du ver */
+:root{color-scheme:light;--ink:#14202b;--mute:#4c5b68;--blue:#17528a;--sun:#f5cf3d;--line:#c9d1d7;--pale:#eef0ef}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,52px)}h2{font-size:clamp(28px,3.2vw,40px)}h3{font-size:21px}
+p{margin:.8em 0;max-width:66ch}img,video{max-width:100%;height:auto;display:block}figure{margin:0}
+a{color:var(--blue)}b{font-weight:600}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.band{padding:clamp(36px,5vw,76px) max(5vw,16px,calc((100vw - 1240px)/2))}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:6px max(5vw,16px,calc((100vw - 1240px)/2))}
+.brand{display:flex;align-items:center;gap:10px;font:600 20px "Barlow Semi Condensed",sans-serif;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:22px;white-space:nowrap}nav a{color:var(--ink);text-decoration:none;line-height:44px}nav a:hover{text-decoration:underline}nav .gh{color:var(--blue);font-weight:600}
+.hero{padding-top:clamp(24px,3vw,44px);padding-bottom:clamp(28px,4vw,56px)}
+.intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}.intro p{margin:0}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px;align-items:start}
+.screen{position:relative;background:#cfcfcf}.screen video{width:100%}.screen svg{position:absolute;inset:0;width:100%;height:100%}
+.well-hit{fill:transparent;stroke:rgba(23,82,138,.55);stroke-width:3;cursor:pointer}.well-hit:hover{stroke:var(--blue);stroke-width:6}
+.well-hit.on{stroke:var(--sun);stroke-width:9}.well-hit:focus-visible{outline:none;stroke:var(--ink);stroke-width:9}
+.well-tag{font:600 26px "Barlow Semi Condensed",sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.trace{fill:none;stroke:var(--blue);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+.dot{fill:var(--sun);stroke:var(--ink);stroke-width:2.5;pointer-events:none}
+figcaption{color:var(--mute);font-size:15px;margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+figcaption span{flex:1 1 280px}
+button,.btn{font:600 16px Barlow,sans-serif;min-height:44px;padding:9px 18px;border:2px solid var(--blue);background:var(--blue);color:#fff;border-radius:4px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#0f3d69}.btn.alt{background:none;color:var(--blue)}.btn.alt:hover{background:var(--pale)}.btn.sun{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.panel h2{font-size:32px}.panel dl{margin:8px 0 0}.panel dl div{border-top:1px solid var(--line);padding:14px 0}
+dt{color:var(--mute);font-size:15px;line-height:1.35}dd{margin:0}.panel dd b{font:600 44px/1.1 "Barlow Semi Condensed",sans-serif}
+.blue{background:var(--blue);color:#fff}.blue .note,.blue figcaption{color:#dbe7f2}.blue button{background:none;border-color:#fff}.blue button:hover{background:#0f3d69}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px 56px;align-items:center}
+.facts{list-style:none;padding:0;margin:22px 0}.facts li{padding:10px 0;border-top:1px solid rgba(255,255,255,.35)}.facts b{color:var(--sun)}
+.note{font-size:15px}.cnc{aspect-ratio:4/3}
+.steps{counter-reset:s;list-style:none;padding:0;margin:28px 0 40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px}
+.steps li{border-top:4px solid var(--blue);padding-top:14px}.steps p{margin:.5em 0 0}
+.shot{max-width:947px;margin-inline:auto}.pale{background:var(--pale)}.lead{color:var(--mute)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;margin:26px 0}
+.bars{margin-top:14px}.bar{display:grid;grid-template-columns:32px 1fr 52px;gap:8px;align-items:center;height:34px}
+.bar i{display:block;height:20px;background:var(--blue);border-radius:0 4px 4px 0}.bar b{font-variant-numeric:tabular-nums}
+.bar.on span{font-weight:600}.caveat{border-block:1px solid #aab4bb;padding:16px 0;max-width:none}
+.families{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 28px;margin:32px 0 40px}.families p{margin:.4em 0 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:12px}th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid #aab4bb}th{color:var(--mute);font-weight:600;font-size:15px}
+code{font:15px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}pre{overflow-x:auto;background:var(--ink);color:#fff;padding:18px;border-radius:4px;line-height:1.7}pre code{overflow-wrap:normal}
+.files{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;max-width:none}
+.stack{margin:0}.stack div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+@media(max-width:900px){.intro,.bench,.split{grid-template-columns:minmax(0,1fr)}.panel dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){nav a:not(.gh){display:none}}
+@media(max-width:640px){nav a:not(.gh){display:none}.charts{grid-template-columns:minmax(0,1fr)}.panel dd b{font-size:30px}.steps{grid-template-columns:minmax(0,1fr)}table{font-size:14px}code{font-size:13px}.panel dt{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

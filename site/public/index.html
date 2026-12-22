@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlanarianScanner</title>
+<meta name="description" content="Scanner multi-puits open source : filmer, suivre et mesurer le comportement de planaires sur Raspberry Pi, avec export CSV à la nomenclature EthoVision XT.">
+<meta property="og:title" content="PlanarianScanner">
+<meta property="og:description" content="Un scanner multi-puits open source qui filme, suit et mesure le comportement des planaires.">
+<meta property="og:type" content="website">
+<link rel="icon" href="media/logo.png">
+<link rel="preload" href="fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/cnc_view.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#haut"><img src="media/logo.png" alt="" width="26" height="36">PlanarianScanner</a>
+  <nav aria-label="Sections">
+    <a href="#montage">Montage</a><a href="#deroulement">Déroulement</a><a href="#mesures">Mesures</a><a href="#technique">Technique</a>
+    <a class="gh" href="https://github.com/deunix-educ/PlanarianScanner">Code source</a>
+  </nav>
+</header>
+
+<main id="haut">
+<section class="hero band">
+  <div class="intro">
+    <h1>Suivre des planaires, puits par puits, sans rester devant la plaque</h1>
+    <p>PlanarianScanner est un scanner multi-puits open source. Il déplace une caméra sous les plaques, enregistre chaque puits, suit les vers et calcule leurs mesures de comportement.</p>
+  </div>
+  <div class="bench">
+    <figure class="plate">
+      <div class="screen">
+        <video id="plate-video" src="media/plaque.mp4" poster="media/plaque.jpg" muted loop playsinline preload="auto" width="1280" height="856" aria-label="Plaque de six puits, planaires en mouvement"></video>
+        <svg id="overlay" viewBox="0 0 1280 856" role="group" aria-label="Choix du puits"></svg>
+      </div>
+      <figcaption>
+        <button id="play" type="button">Pause</button>
+        <span>Enregistrement réel d’une plaque entière, accéléré 10 fois. Les tracés viennent du module de suivi de l’application. Touchez un puits pour lire ses mesures.</span>
+      </figcaption>
+    </figure>
+    <aside class="panel" aria-live="polite">
+      <h2>Puits <span id="w-name">B2</span></h2>
+      <dl>
+        <div><dt>Vitesse médiane</dt><dd><b id="w-speed">–</b> mm/s</dd></div>
+        <div><dt>Positions à moins de 1 mm de la paroi</dt><dd><b id="w-wall">–</b> %</dd></div>
+        <div><dt>Positions relevées en <span id="w-min">20</span> min</dt><dd><b id="w-det">–</b></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section id="montage" class="band blue">
+  <div class="split">
+    <div>
+      <h2>La caméra regarde par en dessous</h2>
+      <p>Les plaques reposent sur un plateau transparent, éclairées par le haut. Dessous, un bras CNC amène la caméra sous chaque puits. Aucune pièce mobile ne passe au-dessus des animaux et les plaques ne bougent pas.</p>
+      <ul class="facts">
+        <li><b>96 puits</b> répartis sur 4 plaques de 6 × 4</li>
+        <li><b>Raspberry Pi 4</b> et caméra ArduCam</li>
+        <li><b>Bras CNC L2544</b> commandé en GRBL</li>
+      </ul>
+      <p class="note">Les plaques de 6 puits, comme celle filmée ci-dessus, sont aussi prises en charge.</p>
+    </div>
+    <figure>
+      <div id="cnc" class="cnc"></div>
+      <figcaption>Vue du bras telle que l’application l’affiche, ici en simulation. <button id="cnc-next" type="button">Plaque suivante</button></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="deroulement" class="band">
+  <h2>De la plaque au fichier de mesures</h2>
+  <ol class="steps">
+    <li><h3>Calibrer</h3><p>L’application détecte le bord du puits, corrige la position du bras et calcule l’échelle en pixels par millimètre.</p></li>
+    <li><h3>Balayer</h3><p>Le bras parcourt les puits choisis en serpentin. Les sessions se lancent à la main ou à une heure programmée.</p></li>
+    <li><h3>Suivre</h3><p>Chaque ver mobile est détaché du fond, puis relié à sa position précédente. Jusqu’à 10 individus par puits.</p></li>
+    <li><h3>Exporter</h3><p>Images, vidéos MP4 et tableaux CSV partent vers les postes d’analyse Linux ou Windows du réseau.</p></li>
+  </ol>
+  <figure class="shot">
+    <img src="media/calibration.png" width="947" height="657" loading="lazy" alt="Page de calibration : le bord du puits D5 est entouré en vert, les commandes du bras sont autour de l’image">
+    <figcaption>Page de calibration, au laboratoire : le cercle vert est le bord de puits trouvé par l’application.</figcaption>
+  </figure>
+</section>
+
+<section id="mesures" class="band pale">
+  <h2>Six puits comparés sur la même plaque</h2>
+  <p class="lead">Mesures calculées par les modules de l’application sur les 20 minutes de l’enregistrement, à une image par seconde.</p>
+  <div class="charts">
+    <figure><h3>Vitesse médiane, en mm/s</h3><div id="c-speed" class="bars"></div></figure>
+    <figure><h3>Positions à moins de 1 mm de la paroi, en %</h3><div id="c-wall" class="bars"></div></figure>
+  </div>
+  <p class="caveat"><b>À lire comme une démonstration.</b> Ces valeurs n’ont pas été comparées à un comptage manuel. Un ver immobile, ou caché contre la paroi, peut échapper au suivi, et deux vers qui se croisent peuvent échanger leur numéro.</p>
+  <div class="families">
+    <div><h3>Mobilité</h3><p>Distance, vitesse, durées immobile, mobile et très mobile.</p></div>
+    <div><h3>Thigmotactisme</h3><p>Distance à la paroi et part du temps passée près du bord.</p></div>
+    <div><h3>Phototactisme</h3><p>Distance à la source, orientation, fuite et latence.</p></div>
+    <div><h3>Chimiotactisme</h3><p>Approche de la nourriture, temps dans la zone et latence.</p></div>
+    <div><h3>Interactions</h3><p>Voisin le plus proche, évitement, agrégation et contacts.</p></div>
+  </div>
+  <h3>Correspondance avec EthoVision XT</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>EthoVision XT</th><th>Fichier de résumé PlanarianScanner</th><th>Unité</th></tr></thead>
+    <tbody>
+      <tr><td>Distance moved (center-point)</td><td><code>movedCenter_pointTotal_mm</code></td><td>mm</td></tr>
+      <tr><td>Velocity (center-point), mean</td><td><code>velocity_mean_mm_s</code></td><td>mm/s</td></tr>
+      <tr><td>Movement, moving</td><td><code>movement_moving_duration_s</code></td><td>s</td></tr>
+      <tr><td>Movement, not moving</td><td><code>movement_not_moving_duration_s</code></td><td>s</td></tr>
+      <tr><td>Mobility state, highly mobile</td><td><code>mobility_highly_mobile_duration_s</code></td><td>s</td></tr>
+    </tbody>
+  </table></div>
+  <p class="files"><a class="btn" href="data/demo-2x3_summary.csv" download>Résumé des six puits (CSV)</a> <a class="btn alt" href="data/demo-2x3_B2_planaire-0-frame.csv" download>Exemple image par image (CSV)</a></p>
+</section>
+
+<section id="technique" class="band">
+  <h2>Essayer sans matériel</h2>
+  <div class="split">
+    <div>
+      <p>Le bras se simule et la caméra peut être remplacée par une vidéo. On peut donc développer, ou découvrir l’application, avec un simple ordinateur sous Debian.</p>
+      <pre><code>git clone https://github.com/deunix-educ/PlanarianScanner.git
+cd PlanarianScanner
+make install-dev
+make dev</code></pre>
+      <p><code>make test-sim</code> déroule ensuite un balayage de trois puits et vérifie les images enregistrées.</p>
+      <p class="files"><a class="btn" href="https://github.com/deunix-educ/PlanarianScanner">Voir le code sur GitHub</a> <a class="btn alt" href="https://youtu.be/pkzClmBp_KM">Vidéo du simulateur de planaires</a></p>
+    </div>
+    <dl class="stack">
+      <div><dt>Interface</dt><dd>Django, Channels et WebSocket</dd></div>
+      <div><dt>Tâches et planification</dt><dd>Celery, Redis</dd></div>
+      <div><dt>Vision</dt><dd>OpenCV, SciPy, Picamera2</dd></div>
+      <div><dt>Images et mesures</dt><dd>ReductStore, base de séries temporelles</dd></div>
+      <div><dt>Bras</dt><dd>GRBL par port série, avec simulateur</dd></div>
+      <div><dt>Licence</dt><dd>GPL-3.0</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="band blue">
+  <div class="split">
+    <div>
+      <h2>Travailler ensemble</h2>
+      <p>Vous étudiez un autre petit organisme, vous voulez contribuer au code ou soutenir le projet ? Écrivez-nous.</p>
+      <p><a class="btn sun" href="mailto:dd@linuxtarn.org">dd@linuxtarn.org</a></p>
+    </div>
+    <div>
+      <p><b>Laboratoire de Biologie</b><br>Université Champollion, 81000 Albi<br>Dr C.V.</p>
+      <p class="note">EthoVision XT est une marque de Noldus Information Technology. PlanarianScanner est un projet indépendant.</p>
+    </div>
+  </div>
+</footer>
+<script src="js/cnc_view.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
