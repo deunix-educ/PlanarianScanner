@@ -15,8 +15,8 @@
 ## Reste à faire
 
 1. [x] Mentions légales complétées (siège, président, avec son accord) et en ligne le 22 décembre 2026.
-2. [ ] Supprimer les entrées DNS `git.miraceti.net` et `banishing.miraceti.net` (nginx et certificats : déjà retirés).
-3. [ ] MQTT : rien n’écoutait sur le port 8883 le 22 décembre ; vérifier si c’est voulu.
+2. [x] Entrées DNS `git.miraceti.net` et `banishing.miraceti.net` supprimées (22 décembre 2026).
+3. [x] MQTT : arrêt voulu, service mosquitto désactivé (paquet encore installé) et port 8883 fermé (22 décembre 2026).
 4. [ ] Plus tard : démo de l’application (GRBL simulé, vidéo plaque), en accès restreint.
 
 ## À respecter
