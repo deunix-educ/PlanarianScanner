@@ -122,7 +122,6 @@ def main():
     st = APP / "scanner/static/scanner"
     shutil.copy(st / "js/cnc_view.js", PUB / "js/cnc_view.js")
     shutil.copy(st / "css/cnc_view.css", PUB / "css/cnc_view.css")
-    shutil.copy(ROOT / "assets/calibration-auto.png", PUB / "media/calibration.png")
     shutil.copy(ROOT / "assets/logo.png", PUB / "media/logo.png")
     for w, d, _, _ in out:
         print(w, d["stats"])

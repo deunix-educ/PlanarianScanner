@@ -64,6 +64,22 @@ async function plate() {
 }
 plate().catch(() => { document.querySelector(".panel").hidden = true; });
 
+// ---------------------------------------------------------------- extraits de l'application
+const CLIPS = {
+    calibrer: "Calibration automatique : l’application entoure le puits, puis déplace le bras pour le centrer. Accéléré 2 fois.",
+    balayer: "Balayage d’une plaque : la caméra passe d’un puits au suivant et enregistre chacun. Accéléré 8 fois.",
+    images: "Gestionnaire d’images : toutes les vues d’un puits, avec une grille réglable. Vitesse réelle.",
+    rejouer: "Rediffusion : l’enregistrement d’un puits se relit comme une vidéo. Vitesse réelle.",
+};
+const app = $("app-video"), tabs = document.querySelectorAll("[data-clip]");
+tabs.forEach(b => b.addEventListener("click", () => {
+    const n = b.dataset.clip;
+    tabs.forEach(t => t.setAttribute("aria-pressed", t === b));
+    $("app-text").textContent = CLIPS[n];
+    app.poster = `media/app-${n}.jpg`; app.src = `media/app-${n}.mp4`;
+    if (!calm) app.play().catch(() => {});
+}));
+
 // ---------------------------------------------------------------- bras CNC (composant de l'application)
 const plates = [["HD", 25, 25], ["HG", 160, 25], ["BD", 25, 120], ["BG", 160, 120]].map(([position, x0, y0]) => ({
     position, diameter: 16,

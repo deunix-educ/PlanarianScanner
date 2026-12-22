@@ -54,7 +54,7 @@
   <div class="split">
     <div>
       <h2>La caméra regarde par en dessous</h2>
-      <p>Les plaques reposent sur un plateau transparent, éclairées par le haut. Dessous, un bras CNC amène la caméra sous chaque puits. Aucune pièce mobile ne passe au-dessus des animaux et les plaques ne bougent pas.</p>
+      <p>Les plaques sont éclairées par le haut et filmées à travers leur fond. Dessous, un bras CNC amène la caméra sous chaque puits. Aucune pièce mobile ne passe au-dessus des animaux et les plaques ne bougent pas.</p>
       <ul class="facts">
         <li><b>96 puits</b> répartis sur 4 plaques de 6 × 4</li>
         <li><b>Raspberry Pi 4</b> et caméra ArduCam</li>
@@ -67,6 +67,11 @@
       <figcaption>Vue du bras telle que l’application l’affiche, ici en simulation. <button id="cnc-next" type="button">Plaque suivante</button></figcaption>
     </figure>
   </div>
+  <figure class="real">
+    <h3>Le vrai bras et ce que voit sa caméra</h3>
+    <video id="rig-video" src="media/app-montage.mp4" poster="media/app-montage.jpg" width="1270" height="546" controls muted loop playsinline preload="none" aria-label="À gauche, le bras se déplace sous une plaque ; à droite, l’application affiche l’image de la caméra"></video>
+    <figcaption><span>À gauche, le bras se déplace sous le support des plaques. À droite, l’application montre au même moment l’image de la caméra. Accéléré 4 fois.</span></figcaption>
+  </figure>
 </section>
 
 <section id="deroulement" class="band">
@@ -78,8 +83,14 @@
     <li><h3>Exporter</h3><p>Images, vidéos MP4 et tableaux CSV partent vers les postes d’analyse Linux ou Windows du réseau.</p></li>
   </ol>
   <figure class="shot">
-    <img src="media/calibration.png" width="947" height="657" loading="lazy" alt="Page de calibration : le bord du puits D5 est entouré en vert, les commandes du bras sont autour de l’image">
-    <figcaption>Page de calibration, au laboratoire : le cercle vert est le bord de puits trouvé par l’application.</figcaption>
+    <div class="tabs" role="group" aria-label="Page de l’application à montrer">
+      <button type="button" data-clip="calibrer" aria-pressed="true">Calibration</button>
+      <button type="button" data-clip="balayer" aria-pressed="false">Balayage</button>
+      <button type="button" data-clip="images" aria-pressed="false">Images</button>
+      <button type="button" data-clip="rejouer" aria-pressed="false">Rediffusion</button>
+    </div>
+    <video id="app-video" src="media/app-calibrer.mp4" poster="media/app-calibrer.jpg" width="1120" height="700" controls muted loop playsinline preload="none" aria-describedby="app-text"></video>
+    <figcaption><span id="app-text" aria-live="polite">Calibration automatique : l’application entoure le puits, puis déplace le bras pour le centrer. Accéléré 2 fois.</span></figcaption>
   </figure>
 </section>
 
