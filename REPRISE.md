@@ -3,6 +3,11 @@
 Note de passage entre postes. Le contexte technique est dans `CONTEXT.md`, les pièges et
 l'architecture dans `CLAUDE.md` : les lire d'abord, ce fichier ne contient que l'état du travail.
 
+> **2026-12-22 — site vitrine** (`planarian.linuxtarn.org`) : mise en ligne sur le VPS à reprendre dans
+> `site/REPRISE.md`. Corrigés aussi depuis octobre : distance à la paroi, voisins et horodatage ReductStore
+> (`62166d1`), à valider par un court balayage sur le RPi ; anciens CSV à recalculer avec
+> `etc/scripts/recalc_csv.py`. La suite de cette note date d'octobre.
+
 État au **2026-10-15** — branche `video-plate-calibration` (dernier commit : voir `git log`).
 
 **Fonctionnement vérifié** après les modifications du 2026-10-15 (conflit de merge `views.py`, recréation
