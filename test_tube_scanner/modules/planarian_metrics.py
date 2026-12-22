@@ -547,6 +547,39 @@ class EthoVisionMetrics:
         return {"timestamp": ts, "detected": False}
 
 
+def update_well_metrics(metrics: list, results: list, well_radius_mm: float) -> list:
+    """
+    Met à jour les métriques de tous les planaires d'un puits pour une frame.
+
+    Fournit à EthoVisionMetrics.update() le centre du puits (centre de l'image recadrée) et la
+    position des autres individus détectés : sans eux la distance à la paroi est fausse et les
+    interactions restent à zéro.
+
+    Args:
+        metrics        : liste d'EthoVisionMetrics, indexée par planarian_id
+        results        : liste de dicts de PlanarianTracker.process()
+        well_radius_mm : rayon du puits en mm
+
+    Returns:
+        liste de tuples (planarian_id, record)
+    """
+    positions = {}
+    for r in results:
+        if r.get("detected"):
+            pid, (x0, y0) = r["planarian_id"], r["center_px"]
+            scale = metrics[pid].px_per_mm
+            positions[pid] = ((r["cx"] - x0) / scale, (r["cy"] - y0) / scale)
+
+    records = []
+    for r in results:
+        pid, kwargs = r["planarian_id"], {}
+        if r.get("detected"):
+            kwargs["arena_center_px"] = r["center_px"]
+            kwargs["others_pos_mm"] = [p for k, p in positions.items() if k != pid]
+        records.append((pid, metrics[pid].update(r, well_radius_mm=well_radius_mm, **kwargs)))
+    return records
+
+
 # ---------------------------------------------------------------------------
 # Paramètres expérimentaux
 # ---------------------------------------------------------------------------

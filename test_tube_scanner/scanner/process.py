@@ -329,17 +329,16 @@ class ScannerProcess(Task):
         
         if not isinstance(metrics, list):
             return
-        for r in metrics:
-            pid = r["planarian_id"]            
-            record = self.cam._metrics[pid].update(r, well_radius_mm=self.cam._params.well_radius_mm)
-
+        records = planarian_metrics.update_well_metrics(
+            self.cam._metrics, metrics, self.cam._params.well_radius_mm)
+        for pid, record in records:
             async_to_sync(planarianDB.store_metric)(
                 record,
                 self.cam._params.experiment,
                 self.cam._params.well,
                 uuid=uuid,
                 planarian=pid,
-                ts_us=ts,
+                ts_us=int(ts * 1_000_000),   # µs entières : un float serait lu en secondes par reduct
             )
                   
     def _store_frame(self, uuid, frame, ts, frame_count):

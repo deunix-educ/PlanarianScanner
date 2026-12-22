@@ -259,6 +259,7 @@ class PlanarianTracker:
                                 speed_px_s    float   vitesse totale (px/s)
                                 axial_speed   float   vitesse axiale (px/s)
                                 axial_pos     float   position axiale normalisée (0-1)
+                                center_px     tuple   centre de l'image, donc du puits recadré (px)
                                 timestamp     float   ts de la frame
         """
         frame_out = frame.copy()
@@ -387,6 +388,7 @@ class PlanarianTracker:
                 "speed_px_s":   round(speed_px_s,  3),
                 "axial_speed":  round(axial_speed,  3),
                 "axial_pos":    round(axial_pos,    4),
+                "center_px":    (w / 2, h / 2),
                 "timestamp":    ts,
             })
 
